@@ -1,0 +1,14 @@
+/backend/target/
+/frontend/node_modules/
+/frontend/dist/
+/frontend/aicoze/
+/frontend/test-results/
+/frontend/playwright-report/
+/frontend/tsconfig.tsbuildinfo
+.playwright-mcp/
+*.log
+.env
+.env.local
+backend/.env
+.idea/
+.vscode/

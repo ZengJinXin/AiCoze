@@ -1,0 +1,47 @@
+server:
+  port: 9092
+
+spring:
+  application:
+    name: aicoze-backend
+  datasource:
+    url: jdbc:mysql://localhost:3306/aicoze?createDatabaseIfNotExist=true&useSSL=false&serverTimezone=Asia/Shanghai&characterEncoding=utf8&allowPublicKeyRetrieval=true
+    username: root
+    password: "123456"
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.MySQL8Dialect
+
+# DeepSeek 官方 OpenAI 兼容 API：https://api-docs.deepseek.com/zh-cn/
+# 密钥务必使用环境变量 DEEPSEEK_API_KEY，勿提交到仓库
+aicoze:
+  llm:
+    base-url: https://api.deepseek.com/v1
+    api-key: ${DEEPSEEK_API_KEY:}
+    default-model: deepseek-chat
+  scheduler:
+    enabled: false
+    # 扫描间隔（毫秒）。≥60000 时按「时+分」匹配；设为 1000 可按「时+分+秒」匹配
+    tick-ms: 60000
+  # US-SEC-01：生产建议 enabled=true 并配置 api-key（或环境变量 AICOZE_API_KEY）
+  security:
+    enabled: false
+    api-key: ${AICOZE_API_KEY:}
+  # US-OBS-03：外呼重试
+  retry:
+    feishu-max-attempts: 3
+    feishu-backoff-ms: 400
+    llm-max-attempts: 3
+    llm-backoff-ms: 600
+  # 钉钉开放平台企业内部应用（robotCode + openConversationId 发群消息时必填）
+  dingtalk:
+    app-key: ${DINGTALK_APP_KEY:}
+    app-secret: ${DINGTALK_APP_SECRET:}
+    # 自定义机器人「关键词」安全模式：与机器人后台配置的关键词之一一致，发送 Webhook 时会确保正文包含该词
+    webhook-security-keyword: ${DINGTALK_WEBHOOK_KEYWORD:}

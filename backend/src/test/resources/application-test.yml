@@ -1,0 +1,27 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:aicoze;MODE=MySQL;DB_CLOSE_DELAY=-1;DATABASE_TO_LOWER=TRUE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    database-platform: org.hibernate.dialect.H2Dialect
+
+aicoze:
+  llm:
+    base-url: http://127.0.0.1:19999/v1
+    api-key: test-key
+    default-model: deepseek-chat
+  scheduler:
+    enabled: false
+    tick-ms: 60000
+  security:
+    enabled: false
+    api-key: ""
+  retry:
+    feishu-max-attempts: 1
+    feishu-backoff-ms: 0
+    llm-max-attempts: 1
+    llm-backoff-ms: 0

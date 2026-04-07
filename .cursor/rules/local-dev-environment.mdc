@@ -1,0 +1,40 @@
+---
+description: 本机开发环境路径与默认凭据（MySQL/Redis/JDK），供 AiCoze 项目与智能体研发使用
+alwaysApply: true
+---
+
+# 本地开发环境约定
+
+以下信息在本机默认成立；若你迁移安装路径或修改密码，请同步更新本规则。
+
+## JDK
+
+- **版本**: JDK 8（1.8）
+- **JAVA_HOME（本机注册表 JavaHome）**: `C:\Program Files\Java\jdk1.8.0_333`
+- 构建/运行 Java 服务时优先使用该路径；命令行需 `PATH` 包含 `%JAVA_HOME%\bin`。
+- **Maven 构建**：若出现 “No compiler is provided / running on a JRE”，请在当前终端设置 `JAVA_HOME` 指向上面的 JDK 后再执行 `mvn`。
+
+## 中间件与工具安装习惯
+
+- 多数程序安装在 **`D:\Program Files`** 下（如 MySQL、Redis 等）；具体子目录以本机实际为准。
+- 连接时使用本机实际端口（MySQL 常见 `3306`，Redis 常见 `6379`）。
+
+## 默认凭据（开发环境）
+
+| 服务   | 密码    | 说明           |
+|--------|---------|----------------|
+| MySQL  | `123456`| 开发库账号密码 |
+| Redis  | `123456`| 若启用密码认证 |
+
+**安全提示**: 以上仅用于本地开发；勿用于公网或生产。生产环境应使用密钥管理与强密码。
+
+## DeepSeek 官方 API（AiCoze 项目）
+
+- **密钥环境变量**：`DEEPSEEK_API_KEY`（勿写入仓库；参考 `backend/env.example`）。
+- **接口说明**：[DeepSeek API 文档](https://api-docs.deepseek.com/zh-cn/)。
+
+## 对 Agent 的指引
+
+- 编写 `application.yml`、Docker Compose、脚本或文档中的连接串时，默认采用上述密码与 JDK 路径，除非用户另有说明。
+- LLM 调用统一走 `DEEPSEEK_API_KEY`，不再使用百炼 `DASHSCOPE_API_KEY`。
+- 若路径与凭据失效，先检查 `D:\Program Files` 下实际安装目录与数据库用户配置，再更新本文件。
